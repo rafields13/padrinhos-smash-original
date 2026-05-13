@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design system — CSS variables
+   ============================================================ */
+:root {
+  --brand-primary: #fa5383;
+  --brand-primary-strong: #b80f45;
+  --brand-primary-deep: #7a092d;
+  --brand-black: #0e0e10;
+  --brand-white: #fffdfd;
+  --brand-soft: #fff3f7;
+  --brand-pink-soft: #ffe1ea;
+  --brand-border: #f3cad7;
+  --brand-muted: #6b7280;
+  --brand-cheddar: #ffb020;
+  --brand-success: #166534;
+}
+
+html,
+body {
+  background: var(--brand-white);
+  color: var(--brand-black);
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Focus visible — acessibilidade */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--brand-primary-strong);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Skip link — hidden offscreen by transform (height-independent), revealed on keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-150%);
+  background: var(--brand-black);
+  color: var(--brand-white);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  z-index: 100;
+  transition: transform 0.15s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Halftone background pattern, inspired by brand smiley packaging */
+.bg-halftone {
+  background-image: radial-gradient(
+    circle at center,
+    var(--brand-pink-soft) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 14px 14px;
+}
+.bg-halftone-dark {
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.08) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 14px 14px;
+}
+
+/* Decorative blob */
+.blob {
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Marquee — paused for reduced motion */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Product image plate */
+.plate {
+  aspect-ratio: 1 / 1;
+  background: var(--brand-soft);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at center,
+    var(--brand-pink-soft) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 14px 14px;
+  opacity: 0.9;
+}
+.plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: -webkit-optimize-contrast;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.product-card:hover .plate img {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+/* Drink plate — contain instead of cover so the can is fully visible */
+.plate.plate-contain {
+  background: var(--brand-soft);
+}
+.plate.plate-contain img {
+  object-fit: contain;
+  padding: 14%;
+}
+
+/* Big pill button with offset shadow */
+.btn-pop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  letter-spacing: -0.01em;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+  border: 2px solid var(--brand-black);
+  will-change: transform;
+}
+.btn-pop:hover {
+  transform: translate(-1px, -2px);
+}
+.btn-pop:active {
+  transform: translate(1px, 2px);
+  box-shadow: 0 0 0 0 var(--brand-black) !important;
+}
+
+.btn-pink {
+  background: var(--brand-primary);
+  color: var(--brand-white);
+  box-shadow: 0 4px 0 var(--brand-black);
+}
+/* Contrast: white on #FA5383 fails AA at small text — switch to deep pink for the LABEL */
+.btn-pink .lbl {
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+.btn-dark {
+  background: var(--brand-black);
+  color: var(--brand-white);
+  box-shadow: 0 4px 0 var(--brand-primary-deep);
+}
+.btn-ghost {
+  background: var(--brand-white);
+  color: var(--brand-black);
+  box-shadow: 0 4px 0 var(--brand-black);
+}
+
+/* Big number / tag chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--brand-pink-soft);
+  color: var(--brand-primary-deep);
+  border: 1px solid var(--brand-border);
+}
+
+/* Wavy underline for headings */
+.squiggle {
+  position: relative;
+  display: inline-block;
+}
+.squiggle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 10px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'><path d='M0 6 Q 15 0 30 6 T 60 6 T 90 6 T 120 6' fill='none' stroke='%23FA5383' stroke-width='3' stroke-linecap='round'/></svg>")
+    center/auto 100% repeat-x;
+}
+
+/* Section dividers — wavy edge */
+.wave-top,
+.wave-bot {
+  display: block;
+  width: 100%;
+}
+
+/* Custom scrollbar — drinks/sauces horizontal scroll */
+.h-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.h-scroll::-webkit-scrollbar-thumb {
+  background: var(--brand-border);
+  border-radius: 999px;
+}
+
+/* Header glass */
+.header-glass {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 253, 253, 0.78);
+  border-bottom: 1px solid var(--brand-border);
+}
+
+/* Reveal animation hook */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}

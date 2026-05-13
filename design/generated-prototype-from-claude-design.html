@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <title>
+            Padrinhos Smash Original | Smash burgers, combos e acompanhamentos
+        </title>
+        <meta
+            name="description"
+            content="Conheça o Padrinhos Smash Original: smash burgers, combos, molhos da casa, fritas e bebidas para pedir online."
+        />
+        <meta name="theme-color" content="#FA5383" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            // ---- Tailwind config: hook our CSS variables into Tailwind utilities ----
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            display: [
+                                '"Bricolage Grotesque"',
+                                "system-ui",
+                                "sans-serif",
+                            ],
+                            sans: ["Inter", "system-ui", "sans-serif"],
+                        },
+                        colors: {
+                            brand: {
+                                primary: "var(--brand-primary)",
+                                strong: "var(--brand-primary-strong)",
+                                deep: "var(--brand-primary-deep)",
+                                black: "var(--brand-black)",
+                                white: "var(--brand-white)",
+                                soft: "var(--brand-soft)",
+                                "pink-soft": "var(--brand-pink-soft)",
+                                border: "var(--brand-border)",
+                                muted: "var(--brand-muted)",
+                                cheddar: "var(--brand-cheddar)",
+                                success: "var(--brand-success)",
+                            },
+                        },
+                        borderRadius: { "4xl": "2rem", "5xl": "2.5rem" },
+                        boxShadow: {
+                            card: "0 1px 0 rgba(14,14,16,0.04), 0 12px 32px -16px rgba(184,15,69,0.18)",
+                            pop: "0 6px 0 0 var(--brand-primary-deep)",
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <style>
+            /* ============================================================
+     index.css — Design system (CSS variables)
+     ============================================================ */
+            :root {
+                --brand-primary: #fa5383;
+                --brand-primary-strong: #b80f45;
+                --brand-primary-deep: #7a092d;
+                --brand-black: #0e0e10;
+                --brand-white: #fffdfd;
+                --brand-soft: #fff3f7;
+                --brand-pink-soft: #ffe1ea;
+                --brand-border: #f3cad7;
+                --brand-muted: #6b7280;
+                --brand-cheddar: #ffb020;
+                --brand-success: #166534;
+            }
+
+            html,
+            body {
+                background: var(--brand-white);
+                color: var(--brand-black);
+            }
+            body {
+                font-family: "Inter", system-ui, sans-serif;
+                -webkit-font-smoothing: antialiased;
+            }
+            h1,
+            h2,
+            h3,
+            h4 {
+                font-family: "Bricolage Grotesque", system-ui, sans-serif;
+                letter-spacing: -0.02em;
+            }
+
+            /* Focus visible — acessibilidade */
+            :focus {
+                outline: none;
+            }
+            :focus-visible {
+                outline: 3px solid var(--brand-primary-strong);
+                outline-offset: 3px;
+                border-radius: 6px;
+            }
+
+            /* Skip link */
+            .skip-link {
+                position: absolute;
+                top: -40px;
+                left: 12px;
+                background: var(--brand-black);
+                color: var(--brand-white);
+                padding: 10px 14px;
+                border-radius: 10px;
+                font-weight: 600;
+                z-index: 100;
+                transition: top 0.15s ease;
+            }
+            .skip-link:focus {
+                top: 12px;
+            }
+
+            /* Halftone background pattern, inspired by brand smiley packaging */
+            .bg-halftone {
+                background-image: radial-gradient(
+                    circle at center,
+                    var(--brand-pink-soft) 1.4px,
+                    transparent 1.6px
+                );
+                background-size: 14px 14px;
+            }
+            .bg-halftone-dark {
+                background-image: radial-gradient(
+                    circle at center,
+                    rgba(255, 255, 255, 0.08) 1.4px,
+                    transparent 1.6px
+                );
+                background-size: 14px 14px;
+            }
+
+            /* Decorative blob */
+            .blob {
+                filter: blur(40px);
+                opacity: 0.55;
+                pointer-events: none;
+            }
+
+            /* Marquee — paused for reduced motion */
+            @keyframes marquee {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+            .marquee-track {
+                animation: marquee 38s linear infinite;
+                will-change: transform;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .marquee-track {
+                    animation: none;
+                }
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.001ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.001ms !important;
+                }
+            }
+
+            /* Product image plate */
+            .plate {
+                aspect-ratio: 1 / 1;
+                background: var(--brand-soft);
+                border-radius: 1.5rem;
+                overflow: hidden;
+                position: relative;
+            }
+            .plate::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: radial-gradient(
+                    circle at center,
+                    var(--brand-pink-soft) 1.4px,
+                    transparent 1.6px
+                );
+                background-size: 14px 14px;
+                opacity: 0.9;
+            }
+            .plate img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+            .product-card:hover .plate img {
+                transform: scale(1.04) rotate(-1deg);
+            }
+
+            /* Drink plate — contain instead of cover so the can is fully visible */
+            .plate.plate-contain {
+                background: var(--brand-soft);
+            }
+            .plate.plate-contain img {
+                object-fit: contain;
+                padding: 14%;
+            }
+
+            /* Sticker — the brand smiley as a rotating chip */
+            .sticker {
+                width: 56px;
+                height: 56px;
+                border-radius: 999px;
+                background: var(--brand-primary);
+                background-image: url("assets/logo-padrinhos.png");
+                background-size: cover;
+                background-position: center;
+                border: 2px solid var(--brand-black);
+                box-shadow: 0 4px 0 var(--brand-black);
+            }
+
+            /* Big pill button with offset shadow */
+            .btn-pop {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.9rem 1.4rem;
+                border-radius: 999px;
+                font-weight: 700;
+                font-family: "Bricolage Grotesque", sans-serif;
+                letter-spacing: -0.01em;
+                transition:
+                    transform 0.15s ease,
+                    box-shadow 0.15s ease,
+                    background 0.15s ease;
+                border: 2px solid var(--brand-black);
+                will-change: transform;
+            }
+            .btn-pop:hover {
+                transform: translate(-1px, -2px);
+            }
+            .btn-pop:active {
+                transform: translate(1px, 2px);
+                box-shadow: 0 0 0 0 var(--brand-black) !important;
+            }
+
+            .btn-pink {
+                background: var(--brand-primary);
+                color: var(--brand-white);
+                box-shadow: 0 4px 0 var(--brand-black);
+            }
+            /* Contrast: white on #FA5383 fails AA at small text — switch to deep pink for the LABEL */
+            .btn-pink .lbl {
+                color: #fff;
+                text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+            }
+            .btn-dark {
+                background: var(--brand-black);
+                color: var(--brand-white);
+                box-shadow: 0 4px 0 var(--brand-primary-deep);
+            }
+            .btn-ghost {
+                background: var(--brand-white);
+                color: var(--brand-black);
+                box-shadow: 0 4px 0 var(--brand-black);
+            }
+
+            /* Big number / tag chip */
+            .chip {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.3rem 0.7rem;
+                border-radius: 999px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                background: var(--brand-pink-soft);
+                color: var(--brand-primary-deep);
+                border: 1px solid var(--brand-border);
+            }
+
+            /* Wavy underline for headings */
+            .squiggle {
+                position: relative;
+                display: inline-block;
+            }
+            .squiggle::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -6px;
+                height: 10px;
+                background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'><path d='M0 6 Q 15 0 30 6 T 60 6 T 90 6 T 120 6' fill='none' stroke='%23FA5383' stroke-width='3' stroke-linecap='round'/></svg>")
+                    center/auto 100% repeat-x;
+            }
+
+            /* Section dividers — wavy edge */
+            .wave-top,
+            .wave-bot {
+                display: block;
+                width: 100%;
+            }
+
+            /* Custom scrollbar — drinks/sauces horizontal scroll */
+            .h-scroll::-webkit-scrollbar {
+                height: 8px;
+            }
+            .h-scroll::-webkit-scrollbar-thumb {
+                background: var(--brand-border);
+                border-radius: 999px;
+            }
+
+            /* Header glass */
+            .header-glass {
+                backdrop-filter: blur(12px);
+                background: rgba(255, 253, 253, 0.78);
+                border-bottom: 1px solid var(--brand-border);
+            }
+
+            /* Reveal animation hook */
+            .reveal {
+                opacity: 0;
+                transform: translateY(14px);
+                transition:
+                    opacity 0.6s ease,
+                    transform 0.6s ease;
+            }
+            .reveal.in {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        </style>
+
+        <!-- React + Babel pinned -->
+        <script
+            src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+            integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+            integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+            crossorigin="anonymous"
+        ></script>
+        <script
+            src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+            integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+            crossorigin="anonymous"
+        ></script>
+        <!-- framer-motion UMD -->
+        <script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.js"></script>
+    </head>
+
+    <body class="bg-brand-white text-brand-black">
+        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+        <div id="root"></div>
+
+        <!-- ============================================================
+     src/data/products.ts  (mocked here as JS const)
+     ============================================================ -->
+        <script type="text/babel">
+            window.PRODUCTS = {
+                maisPedidos: [
+                    {
+                        id: "big-smequi",
+                        name: "Big Smequi",
+                        price: "R$ 39,00",
+                        desc: "Dois smashes na chapa, queijo cheddar derretido, picles e o nosso molho da casa no pão brioche.",
+                        img: "assets/big-smequi.png",
+                        tag: "Top 1",
+                    },
+                    {
+                        id: "larica",
+                        name: "Larica",
+                        price: "R$ 39,00",
+                        desc: "Smash duplo, cheddar fundido, cebolas caramelizadas e maionese secreta. Mata a larica de qualquer um.",
+                        img: "assets/larica.png",
+                        tag: "Favorito",
+                    },
+                    {
+                        id: "salada-bacon",
+                        name: "Salada Bacon",
+                        price: "R$ 39,00",
+                        desc: "Smash, bacon crocante, cheddar, salada fresca, cebola roxa e molho Padrinhos no brioche.",
+                        img: "assets/salada-bacon.png",
+                        tag: null,
+                    },
+                    {
+                        id: "nuggeti",
+                        name: "Nuggeti",
+                        price: "R$ 18,00",
+                        desc: "Nuggets crocantes por fora, suculentos por dentro. Pra começar ou acompanhar o seu combo.",
+                        img: "assets/nuggeti.png",
+                        tag: null,
+                    },
+                    {
+                        id: "papas-fritas",
+                        name: "Las Papas Fritas",
+                        price: "R$ 17,00",
+                        desc: "Batatas douradas, crocantes na medida, douradas em ponto certo. Clássico que nunca falha.",
+                        img: "assets/las-papas-fritas.png",
+                        tag: null,
+                    },
+                ],
+                combos: [
+                    {
+                        id: "combo-big-smequi",
+                        name: "Combo Big Smequi",
+                        price: "a partir de R$ 58,00",
+                        desc: "Big Smequi + Las Papas Fritas + bebida 310ml. Receita certa pra resolver a fome.",
+                        img: "assets/big-smequi.png",
+                        tag: "Combo",
+                    },
+                    {
+                        id: "combo-larica",
+                        name: "Combo Larica",
+                        price: "a partir de R$ 58,00",
+                        desc: "Larica + Las Papas Fritas + bebida 310ml. Combo padrão pra quem chegou com sede e fome.",
+                        img: "assets/larica.png",
+                        tag: "Combo",
+                    },
+                    {
+                        id: "combo-salada-bacon",
+                        name: "Combo Salada Bacon",
+                        price: "a partir de R$ 58,00",
+                        desc: "Salada Bacon + Las Papas Fritas + bebida 310ml. Crocante, fresco e na medida.",
+                        img: "assets/salada-bacon.png",
+                        tag: "Combo",
+                    },
+                    {
+                        id: "combo-cheddar",
+                        name: "Combo Cheddar Mete Melt",
+                        price: "a partir de R$ 62,00",
+                        desc: "Cheddar Mete Melt + Las Papas Fritas + bebida 310ml. Pra quem é fã de queijo derretendo na chapa.",
+                        img: "assets/chedah-mete-melt.png",
+                        tag: "Combo",
+                    },
+                ],
+                molhos: [
+                    {
+                        id: "maionese-secreta",
+                        name: "Maionese Secreta",
+                        price: "a partir de R$ 6,00",
+                        desc: "Cremosa, levemente defumada. Sua melhor amiga em qualquer combo.",
+                        img: "assets/maionese-secreta.png",
+                    },
+                    {
+                        id: "molho-padrinhos",
+                        name: "Molho Padrinhos",
+                        price: "a partir de R$ 6,00",
+                        desc: "A receita da casa. Aroma, leve picância e identidade Padrinhos.",
+                        img: "assets/molho-padrinhos.png",
+                    },
+                    {
+                        id: "sweet-chilli",
+                        name: "Sweet Chilli",
+                        price: "a partir de R$ 6,00",
+                        desc: "Doce e picante na medida — combina com nuggeti e papas fritas.",
+                        img: "assets/sweet-chilli.png",
+                    },
+                    {
+                        id: "batata-trufada",
+                        name: "Batata Trufada",
+                        price: "a partir de R$ 22,00",
+                        desc: "Las papas fritas com parmesão, ervas e um toque de azeite trufado.",
+                        img: "assets/batata-trufada.png",
+                    },
+                ],
+                bebidas: [
+                    {
+                        id: "coca-original",
+                        name: "Coca-Cola Original 310ml",
+                        price: "R$ 8,00",
+                        desc: "Geladinha pra acompanhar.",
+                        img: "assets/coca-cola-original-310ml.png",
+                    },
+                    {
+                        id: "coca-zero",
+                        name: "Coca-Cola Sem Açúcar 310ml",
+                        price: "R$ 8,00",
+                        desc: "Sem açúcar, mesmo sabor.",
+                        img: "assets/coca-cola-sem-acucar-310ml.png",
+                    },
+                    {
+                        id: "guarana",
+                        name: "Guaraná Antarctica 350ml",
+                        price: "R$ 8,00",
+                        desc: "Original do Brasil.",
+                        img: "assets/guarana-antartica-350ml.png",
+                    },
+                    {
+                        id: "guarana-zero",
+                        name: "Guaraná Antarctica Sem Açúcar 350ml",
+                        price: "R$ 8,00",
+                        desc: "Refrescante e sem açúcar.",
+                        img: "assets/guarana-antartica-sem-acucar-350ml.png",
+                    },
+                ],
+            };
+        </script>
+
+        <!-- ============================================================
+     App
+     ============================================================ -->
+        <script type="text/babel">
+            const { useEffect, useRef, useState } = React;
+            const { motion, useReducedMotion, AnimatePresence } =
+                window.Motion || window.motion || window.framerMotion || {};
+            // framer-motion UMD exports under window.Motion
+            const FM = window.Motion || {};
+            const M = {
+                div: FM.motion?.div || ((p) => <div {...p} />),
+                a: FM.motion?.a || ((p) => <a {...p} />),
+                span: FM.motion?.span || ((p) => <span {...p} />),
+                h1: FM.motion?.h1 || ((p) => <h1 {...p} />),
+                h2: FM.motion?.h2 || ((p) => <h2 {...p} />),
+                p: FM.motion?.p || ((p) => <p {...p} />),
+                ul: FM.motion?.ul || ((p) => <ul {...p} />),
+                section: FM.motion?.section || ((p) => <section {...p} />),
+                img: FM.motion?.img || ((p) => <img {...p} />),
+                li: FM.motion?.li || ((p) => <li {...p} />),
+                button: FM.motion?.button || ((p) => <button {...p} />),
+            };
+            const useRM = FM.useReducedMotion || (() => false);
+
+            // External order URL (placeholder Anota.ai link)
+            const ORDER_URL = "https://anota.ai/p/padrinhos-smash-original";
+
+            // ---------- Tiny inline icons (lucide-react style strokes) ----------
+            const Icon = ({ name, className = "w-5 h-5", stroke = 2 }) => {
+                const common = {
+                    width: 24,
+                    height: 24,
+                    viewBox: "0 0 24 24",
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: stroke,
+                    strokeLinecap: "round",
+                    strokeLinejoin: "round",
+                    className,
+                    "aria-hidden": true,
+                };
+                switch (name) {
+                    case "arrow-right":
+                        return (
+                            <svg {...common}>
+                                <path d="M5 12h14" />
+                                <path d="m13 6 6 6-6 6" />
+                            </svg>
+                        );
+                    case "arrow-up-right":
+                        return (
+                            <svg {...common}>
+                                <path d="M7 17 17 7" />
+                                <path d="M8 7h9v9" />
+                            </svg>
+                        );
+                    case "menu":
+                        return (
+                            <svg {...common}>
+                                <path d="M4 6h16" />
+                                <path d="M4 12h16" />
+                                <path d="M4 18h16" />
+                            </svg>
+                        );
+                    case "x":
+                        return (
+                            <svg {...common}>
+                                <path d="M18 6 6 18" />
+                                <path d="m6 6 12 12" />
+                            </svg>
+                        );
+                    case "flame":
+                        return (
+                            <svg {...common}>
+                                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                            </svg>
+                        );
+                    case "sparkle":
+                        return (
+                            <svg {...common}>
+                                <path d="M12 3v3" />
+                                <path d="M12 18v3" />
+                                <path d="M3 12h3" />
+                                <path d="M18 12h3" />
+                                <path d="m5.5 5.5 2 2" />
+                                <path d="m16.5 16.5 2 2" />
+                                <path d="m16.5 7.5 2-2" />
+                                <path d="m5.5 18.5 2-2" />
+                            </svg>
+                        );
+                    case "truck":
+                        return (
+                            <svg {...common}>
+                                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                                <path d="M15 18H9" />
+                                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                                <circle cx="17" cy="18" r="2" />
+                                <circle cx="7" cy="18" r="2" />
+                            </svg>
+                        );
+                    case "clock":
+                        return (
+                            <svg {...common}>
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        );
+                    case "check":
+                        return (
+                            <svg {...common}>
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                        );
+                    case "shield":
+                        return (
+                            <svg {...common}>
+                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                            </svg>
+                        );
+                    case "instagram":
+                        return (
+                            <svg {...common}>
+                                <rect
+                                    width="20"
+                                    height="20"
+                                    x="2"
+                                    y="2"
+                                    rx="5"
+                                    ry="5"
+                                />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                            </svg>
+                        );
+                    case "whatsapp":
+                        return (
+                            <svg {...common}>
+                                <path d="M3 21l1.65-4.5a9 9 0 1 1 3.85 3.85L3 21" />
+                                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                            </svg>
+                        );
+                    case "map":
+                        return (
+                            <svg {...common}>
+                                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        );
+                    default:
+                        return null;
+                }
+            };
+
+            // ---------- Reveal-on-scroll wrapper ----------
+            const Reveal = ({ children, className = "", delay = 0 }) => {
+                const ref = useRef(null);
+                const [seen, setSeen] = useState(false);
+                useEffect(() => {
+                    if (!ref.current) return;
+                    const io = new IntersectionObserver(
+                        ([e]) => {
+                            if (e.isIntersecting) {
+                                setTimeout(() => setSeen(true), delay);
+                                io.disconnect();
+                            }
+                        },
+                        { threshold: 0.12 },
+                    );
+                    io.observe(ref.current);
+                    return () => io.disconnect();
+                }, [delay]);
+                return (
+                    <div
+                        ref={ref}
+                        className={`reveal ${seen ? "in" : ""} ${className}`}
+                    >
+                        {children}
+                    </div>
+                );
+            };
+
+            // ============================================================
+            // Header.tsx
+            // ============================================================
+            const NAV_LINKS = [
+                { href: "#inicio", label: "Início" },
+                { href: "#mais-pedidos", label: "Mais pedidos" },
+                { href: "#combos", label: "Combos" },
+                { href: "#molhos", label: "Molhos" },
+                { href: "#bebidas", label: "Bebidas" },
+            ];
+
+            const Header = () => {
+                const [open, setOpen] = useState(false);
+                const [scrolled, setScrolled] = useState(false);
+                useEffect(() => {
+                    const onScroll = () => setScrolled(window.scrollY > 8);
+                    onScroll();
+                    window.addEventListener("scroll", onScroll, {
+                        passive: true,
+                    });
+                    return () => window.removeEventListener("scroll", onScroll);
+                }, []);
+                useEffect(() => {
+                    document.documentElement.style.overflow = open
+                        ? "hidden"
+                        : "";
+                    return () => {
+                        document.documentElement.style.overflow = "";
+                    };
+                }, [open]);
+
+                return (
+                    <header
+                        className={`sticky top-0 z-50 ${scrolled ? "header-glass" : ""}`}
+                        role="banner"
+                    >
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex items-center justify-between h-16 sm:h-20">
+                                <a
+                                    href="#inicio"
+                                    className="flex items-center gap-2.5 group"
+                                    aria-label="Padrinhos Smash Original — início"
+                                >
+                                    <span className="relative inline-flex">
+                                        <img
+                                            src="assets/logo-padrinhos.png"
+                                            alt=""
+                                            width="40"
+                                            height="40"
+                                            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ring-2 ring-brand-black transition-transform duration-300 group-hover:rotate-[-8deg]"
+                                        />
+                                    </span>
+                                    <span className="hidden xs:inline font-display font-extrabold text-base sm:text-lg leading-tight">
+                                        <span className="block">Padrinhos</span>
+                                        <span className="block -mt-1 text-brand-primary-deep text-xs sm:text-sm font-bold tracking-widest">
+                                            SMASH&nbsp;ORIGINAL
+                                        </span>
+                                    </span>
+                                </a>
+
+                                <nav
+                                    aria-label="Navegação principal"
+                                    className="hidden lg:flex items-center gap-1"
+                                >
+                                    {NAV_LINKS.map((l) => (
+                                        <a
+                                            key={l.href}
+                                            href={l.href}
+                                            className="px-3 py-2 rounded-full text-sm font-semibold text-brand-black hover:bg-brand-pink-soft transition"
+                                        >
+                                            {l.label}
+                                        </a>
+                                    ))}
+                                </nav>
+
+                                <div className="flex items-center gap-2">
+                                    <a
+                                        href={ORDER_URL}
+                                        target="_blank"
+                                        rel="noopener"
+                                        className="btn-pop btn-pink hidden sm:inline-flex text-sm"
+                                    >
+                                        <span className="lbl">Pedir agora</span>
+                                        <Icon
+                                            name="arrow-up-right"
+                                            className="w-4 h-4 text-white"
+                                        />
+                                    </a>
+                                    <button
+                                        type="button"
+                                        className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border-2 border-brand-black"
+                                        aria-expanded={open}
+                                        aria-controls="mobile-menu"
+                                        aria-label={
+                                            open ? "Fechar menu" : "Abrir menu"
+                                        }
+                                        onClick={() => setOpen((v) => !v)}
+                                    >
+                                        <Icon name={open ? "x" : "menu"} />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Mobile menu */}
+                        {open && (
+                            <div
+                                id="mobile-menu"
+                                className="lg:hidden border-t border-brand-border bg-brand-white"
+                            >
+                                <nav
+                                    aria-label="Navegação móvel"
+                                    className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1"
+                                >
+                                    {NAV_LINKS.map((l) => (
+                                        <a
+                                            key={l.href}
+                                            href={l.href}
+                                            onClick={() => setOpen(false)}
+                                            className="px-3 py-3 rounded-xl text-base font-semibold hover:bg-brand-pink-soft"
+                                        >
+                                            {l.label}
+                                        </a>
+                                    ))}
+                                    <a
+                                        href={ORDER_URL}
+                                        target="_blank"
+                                        rel="noopener"
+                                        className="btn-pop btn-pink mt-2 justify-center"
+                                    >
+                                        <span className="lbl">Pedir agora</span>
+                                        <Icon
+                                            name="arrow-up-right"
+                                            className="w-4 h-4 text-white"
+                                        />
+                                    </a>
+                                </nav>
+                            </div>
+                        )}
+                    </header>
+                );
+            };
+
+            // ============================================================
+            // Hero.tsx
+            // ============================================================
+            const Hero = () => {
+                const rm = useRM();
+                return (
+                    <section
+                        id="inicio"
+                        className="relative overflow-hidden"
+                        aria-labelledby="hero-title"
+                    >
+                        {/* Decorative blobs */}
+                        <span
+                            aria-hidden
+                            className="blob absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full"
+                            style={{ background: "var(--brand-primary)" }}
+                        />
+                        <span
+                            aria-hidden
+                            className="blob absolute -bottom-40 right-[-120px] w-[520px] h-[520px] rounded-full"
+                            style={{ background: "var(--brand-pink-soft)" }}
+                        />
+                        <span
+                            aria-hidden
+                            className="absolute inset-0 bg-halftone opacity-60 pointer-events-none"
+                        />
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-28 relative">
+                            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                                {/* Copy */}
+                                <div className="lg:col-span-6 relative z-10">
+                                    <M.div
+                                        initial={
+                                            rm ? false : { opacity: 0, y: 14 }
+                                        }
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.6 }}
+                                    >
+                                        <span className="chip">
+                                            <span
+                                                className="w-2 h-2 rounded-full bg-brand-success"
+                                                aria-hidden
+                                            />{" "}
+                                            Aberto agora · até 22h30
+                                        </span>
+                                    </M.div>
+
+                                    <M.h1
+                                        id="hero-title"
+                                        initial={
+                                            rm ? false : { opacity: 0, y: 18 }
+                                        }
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{
+                                            duration: 0.7,
+                                            delay: 0.05,
+                                        }}
+                                        className="mt-5 font-display font-extrabold text-[44px] sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
+                                    >
+                                        Smash de verdade,
+                                        <br />
+                                        <span className="squiggle text-brand-primary-strong">
+                                            sem frescura.
+                                        </span>
+                                    </M.h1>
+
+                                    <M.p
+                                        initial={
+                                            rm ? false : { opacity: 0, y: 18 }
+                                        }
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{
+                                            duration: 0.7,
+                                            delay: 0.12,
+                                        }}
+                                        className="mt-5 text-base sm:text-lg text-brand-black/80 max-w-xl text-pretty"
+                                    >
+                                        Burgers prensados na chapa, queijo
+                                        derretido, molhos da casa e combos
+                                        feitos para matar a fome com respeito.
+                                    </M.p>
+
+                                    <M.div
+                                        initial={
+                                            rm ? false : { opacity: 0, y: 18 }
+                                        }
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{
+                                            duration: 0.7,
+                                            delay: 0.2,
+                                        }}
+                                        className="mt-7 flex flex-wrap gap-3"
+                                    >
+                                        <a
+                                            href={ORDER_URL}
+                                            target="_blank"
+                                            rel="noopener"
+                                            className="btn-pop btn-pink"
+                                        >
+                                            <span className="lbl">
+                                                Pedir agora
+                                            </span>
+                                            <Icon
+                                                name="arrow-up-right"
+                                                className="w-4 h-4 text-white"
+                                            />
+                                        </a>
+                                        <a
+                                            href="#mais-pedidos"
+                                            className="btn-pop btn-ghost"
+                                        >
+                                            Ver cardápio{" "}
+                                            <Icon
+                                                name="arrow-right"
+                                                className="w-4 h-4"
+                                            />
+                                        </a>
+                                    </M.div>
+
+                                    <M.ul
+                                        initial={rm ? false : { opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        transition={{
+                                            duration: 0.6,
+                                            delay: 0.3,
+                                        }}
+                                        className="mt-8 flex flex-wrap gap-2"
+                                    >
+                                        {[
+                                            {
+                                                icon: "clock",
+                                                text: "Aberto até 22h30",
+                                            },
+                                            {
+                                                icon: "check",
+                                                text: "Sem pedido mínimo",
+                                            },
+                                            {
+                                                icon: "flame",
+                                                text: "Combos e smash burgers",
+                                            },
+                                        ].map((b) => (
+                                            <li
+                                                key={b.text}
+                                                className="inline-flex items-center gap-2 rounded-full bg-white border border-brand-border px-3.5 py-2 text-sm font-medium shadow-sm"
+                                            >
+                                                <Icon
+                                                    name={b.icon}
+                                                    className="w-4 h-4 text-brand-primary-strong"
+                                                />{" "}
+                                                {b.text}
+                                            </li>
+                                        ))}
+                                    </M.ul>
+                                </div>
+
+                                {/* Visual stack */}
+                                <div className="lg:col-span-6 relative">
+                                    <div className="relative max-w-[560px] mx-auto">
+                                        {/* Pink poster card */}
+                                        <M.div
+                                            initial={
+                                                rm
+                                                    ? false
+                                                    : {
+                                                          opacity: 0,
+                                                          scale: 0.94,
+                                                          rotate: -3,
+                                                      }
+                                            }
+                                            animate={{
+                                                opacity: 1,
+                                                scale: 1,
+                                                rotate: -3,
+                                            }}
+                                            transition={{ duration: 0.7 }}
+                                            className="absolute -left-4 sm:-left-8 top-6 w-44 sm:w-56 aspect-[3/4] rounded-3xl border-2 border-brand-black overflow-hidden shadow-card"
+                                            style={{
+                                                background:
+                                                    "var(--brand-primary)",
+                                            }}
+                                            aria-hidden
+                                        >
+                                            <span className="absolute inset-0 bg-halftone-dark" />
+                                            <img
+                                                src="assets/logo-padrinhos.png"
+                                                alt=""
+                                                className="absolute -right-6 -top-6 w-32 sm:w-40 rotate-12 opacity-95"
+                                            />
+                                            <div className="absolute bottom-4 left-4 right-4 text-white font-display font-extrabold leading-[0.9] text-2xl sm:text-3xl">
+                                                Smash
+                                                <br />
+                                                na
+                                                <br />
+                                                chapa.
+                                            </div>
+                                        </M.div>
+
+                                        {/* Hero burger */}
+                                        <M.div
+                                            initial={
+                                                rm
+                                                    ? false
+                                                    : {
+                                                          opacity: 0,
+                                                          y: 24,
+                                                          rotate: 6,
+                                                      }
+                                            }
+                                            animate={{
+                                                opacity: 1,
+                                                y: 0,
+                                                rotate: 2,
+                                            }}
+                                            transition={{
+                                                duration: 0.8,
+                                                delay: 0.1,
+                                            }}
+                                            className="relative ml-auto w-[78%] sm:w-[72%] aspect-square rounded-[40px] border-2 border-brand-black overflow-hidden shadow-card"
+                                            style={{
+                                                background: "var(--brand-soft)",
+                                            }}
+                                        >
+                                            <span
+                                                aria-hidden
+                                                className="absolute inset-0 bg-halftone"
+                                            />
+                                            <img
+                                                src="assets/larica.png"
+                                                alt="Hambúrguer smash com cheddar, cebola caramelizada e molho da casa"
+                                                className="absolute inset-0 w-full h-full object-cover"
+                                                width="560"
+                                                height="560"
+                                            />
+                                        </M.div>
+
+                                        {/* Floating sticker */}
+                                        <M.div
+                                            initial={
+                                                rm
+                                                    ? false
+                                                    : {
+                                                          opacity: 0,
+                                                          scale: 0.6,
+                                                          rotate: -20,
+                                                      }
+                                            }
+                                            animate={{
+                                                opacity: 1,
+                                                scale: 1,
+                                                rotate: -12,
+                                            }}
+                                            transition={{
+                                                duration: 0.6,
+                                                delay: 0.4,
+                                                type: "spring",
+                                                stiffness: 220,
+                                                damping: 14,
+                                            }}
+                                            className="absolute -bottom-4 left-2 sm:left-12 z-20"
+                                            aria-hidden
+                                        >
+                                            <div className="relative inline-block">
+                                                <div className="bg-white rounded-2xl border-2 border-brand-black px-4 py-3 shadow-card flex items-center gap-3">
+                                                    <img
+                                                        src="assets/logo-padrinhos.png"
+                                                        alt=""
+                                                        className="w-10 h-10 rounded-full ring-2 ring-brand-black"
+                                                    />
+                                                    <div className="leading-tight">
+                                                        <div className="text-[10px] uppercase tracking-widest text-brand-muted font-semibold">
+                                                            a partir de
+                                                        </div>
+                                                        <div className="font-display text-xl font-extrabold">
+                                                            R$ 39,00
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </M.div>
+
+                                        {/* Floating tag */}
+                                        <M.div
+                                            initial={
+                                                rm
+                                                    ? false
+                                                    : {
+                                                          opacity: 0,
+                                                          scale: 0.6,
+                                                          rotate: 20,
+                                                      }
+                                            }
+                                            animate={{
+                                                opacity: 1,
+                                                scale: 1,
+                                                rotate: 8,
+                                            }}
+                                            transition={{
+                                                duration: 0.6,
+                                                delay: 0.5,
+                                                type: "spring",
+                                                stiffness: 220,
+                                                damping: 14,
+                                            }}
+                                            className="absolute -top-3 right-2 sm:-top-5 sm:right-6 z-20"
+                                            aria-hidden
+                                        >
+                                            <div className="bg-brand-black text-white rounded-2xl border-2 border-brand-black px-3.5 py-2 shadow-card font-display font-extrabold flex items-center gap-2">
+                                                <Icon
+                                                    name="flame"
+                                                    className="w-4 h-4 text-brand-cheddar"
+                                                />{" "}
+                                                100% chapa
+                                            </div>
+                                        </M.div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Bottom marquee */}
+                        <div className="relative bg-brand-black text-white border-y-2 border-brand-black overflow-hidden">
+                            <div className="marquee-track inline-flex whitespace-nowrap py-3 sm:py-4 font-display font-extrabold uppercase tracking-tight text-xl sm:text-2xl">
+                                {Array.from({ length: 2 }).map((_, j) => (
+                                    <span
+                                        key={j}
+                                        className="inline-flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10"
+                                    >
+                                        {[
+                                            "Smash na chapa",
+                                            "★",
+                                            "Sem pedido mínimo",
+                                            "★",
+                                            "Combos completos",
+                                            "★",
+                                            "Molhos da casa",
+                                            "★",
+                                            "Entrega prática",
+                                            "★",
+                                            "Aberto até 22h30",
+                                            "★",
+                                        ].map((t, i) => (
+                                            <span
+                                                key={`${j}-${i}`}
+                                                className="inline-flex items-center gap-6 sm:gap-10"
+                                            >
+                                                <span
+                                                    className={
+                                                        t === "★"
+                                                            ? "text-brand-primary"
+                                                            : ""
+                                                    }
+                                                >
+                                                    {t}
+                                                </span>
+                                            </span>
+                                        ))}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                );
+            };
+
+            // ============================================================
+            // FeatureStrip.tsx
+            // ============================================================
+            const FEATURES = [
+                {
+                    icon: "flame",
+                    title: "Smash na chapa",
+                    desc: "Carne fresca prensada a 200°C. Crosta crocante, suculento por dentro.",
+                },
+                {
+                    icon: "sparkle",
+                    title: "Molhos da casa",
+                    desc: "Maionese secreta, molho Padrinhos e sweet chilli. Tudo feito por aqui.",
+                },
+                {
+                    icon: "shield",
+                    title: "Combos completos",
+                    desc: "Burger + papas + bebida. Combo certo, sem complicação no pedido.",
+                },
+                {
+                    icon: "truck",
+                    title: "Entrega prática",
+                    desc: "Peça pelo Anota.ai e acompanhe direitinho até a sua porta.",
+                },
+            ];
+            const FeatureStrip = () => (
+                <section
+                    aria-label="Diferenciais"
+                    className="relative py-14 sm:py-20 bg-brand-white"
+                >
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                            {FEATURES.map((f, i) => (
+                                <Reveal key={f.title} delay={i * 80}>
+                                    <div className="h-full rounded-3xl border border-brand-border bg-white p-5 sm:p-6 hover:-translate-y-1 transition shadow-card">
+                                        <div className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-brand-pink-soft text-brand-primary-strong">
+                                            <Icon
+                                                name={f.icon}
+                                                className="w-5 h-5"
+                                            />
+                                        </div>
+                                        <h3 className="mt-4 font-display font-extrabold text-lg sm:text-xl">
+                                            {f.title}
+                                        </h3>
+                                        <p className="mt-1.5 text-sm text-brand-black/70 leading-relaxed">
+                                            {f.desc}
+                                        </p>
+                                    </div>
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+
+            // ============================================================
+            // ProductCard.tsx
+            // ============================================================
+            const ProductCard = ({
+                p,
+                variant = "default",
+                objectContain = false,
+            }) => (
+                <article className="product-card group relative rounded-[28px] bg-white border border-brand-border hover:border-brand-primary transition shadow-card overflow-hidden flex flex-col">
+                    <div className="p-3 sm:p-4">
+                        <div
+                            className={`plate ${objectContain ? "plate-contain" : ""}`}
+                        >
+                            <img
+                                src={p.img}
+                                alt={p.name}
+                                loading="lazy"
+                                decoding="async"
+                                width="400"
+                                height="400"
+                            />
+                            {p.tag && (
+                                <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 bg-brand-black text-white text-[11px] font-bold uppercase tracking-wider rounded-full px-2.5 py-1 border-2 border-brand-black">
+                                    <Icon
+                                        name="flame"
+                                        className="w-3 h-3 text-brand-cheddar"
+                                    />{" "}
+                                    {p.tag}
+                                </span>
+                            )}
+                        </div>
+                    </div>
+                    <div className="px-5 pb-5 pt-1 flex-1 flex flex-col">
+                        <h3 className="font-display font-extrabold text-xl text-brand-black">
+                            {p.name}
+                        </h3>
+                        <p className="mt-1.5 text-sm text-brand-black/70 leading-relaxed text-pretty">
+                            {p.desc}
+                        </p>
+                        <div className="mt-4 flex items-end justify-between gap-3 pt-4 border-t border-brand-border">
+                            <div>
+                                <div className="text-[11px] uppercase font-semibold tracking-widest text-brand-muted">
+                                    Preço
+                                </div>
+                                <div className="font-display font-extrabold text-lg leading-none">
+                                    {p.price}
+                                </div>
+                            </div>
+                            <a
+                                href={ORDER_URL}
+                                target="_blank"
+                                rel="noopener"
+                                className="inline-flex items-center gap-1.5 rounded-full bg-brand-black text-white text-xs font-bold uppercase tracking-wider px-3.5 py-2.5 border-2 border-brand-black hover:bg-brand-primary-deep transition"
+                                aria-label={`Pedir ${p.name} no Anota.ai`}
+                            >
+                                Pedir{" "}
+                                <Icon
+                                    name="arrow-up-right"
+                                    className="w-3.5 h-3.5"
+                                />
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            );
+
+            // ============================================================
+            // ProductSection.tsx
+            // ============================================================
+            const SectionHeader = ({
+                eyebrow,
+                title,
+                lead,
+                accent = "pink",
+            }) => (
+                <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-10">
+                    <div className="max-w-2xl">
+                        {eyebrow && (
+                            <div className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-brand-primary-strong">
+                                {eyebrow}
+                            </div>
+                        )}
+                        <h2 className="mt-2 font-display font-extrabold text-3xl sm:text-5xl leading-[0.95]">
+                            {title}
+                        </h2>
+                        {lead && (
+                            <p className="mt-3 text-brand-black/70 max-w-xl">
+                                {lead}
+                            </p>
+                        )}
+                    </div>
+                    <a
+                        href={ORDER_URL}
+                        target="_blank"
+                        rel="noopener"
+                        className="self-start sm:self-end btn-pop btn-ghost text-sm"
+                    >
+                        Cardápio completo{" "}
+                        <Icon name="arrow-up-right" className="w-4 h-4" />
+                    </a>
+                </div>
+            );
+
+            const ProductSection = ({
+                id,
+                eyebrow,
+                title,
+                lead,
+                items,
+                cols = "lg:grid-cols-3",
+                highlightFirst = false,
+            }) => (
+                <section
+                    id={id}
+                    className="relative py-16 sm:py-24 scroll-mt-20"
+                    aria-labelledby={`${id}-title`}
+                >
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <SectionHeader
+                            eyebrow={eyebrow}
+                            title={<span id={`${id}-title`}>{title}</span>}
+                            lead={lead}
+                        />
+                        <div
+                            className={`grid grid-cols-1 sm:grid-cols-2 ${cols} gap-5 sm:gap-6`}
+                        >
+                            {items.map((p, i) => (
+                                <Reveal
+                                    key={p.id}
+                                    delay={i * 60}
+                                    className={
+                                        highlightFirst && i === 0
+                                            ? "sm:col-span-2 lg:col-span-1"
+                                            : ""
+                                    }
+                                >
+                                    <ProductCard p={p} />
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+
+            // ============================================================
+            // PromoSection.tsx — Big Smequi on Tuesdays
+            // ============================================================
+            const PromoSection = () => (
+                <section
+                    aria-labelledby="promo-title"
+                    className="relative py-16 sm:py-24"
+                >
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="relative overflow-hidden rounded-[40px] border-2 border-brand-black bg-brand-black text-white shadow-card">
+                            <span
+                                aria-hidden
+                                className="absolute inset-0 bg-halftone-dark opacity-90"
+                            />
+                            <img
+                                src="assets/logo-padrinhos.png"
+                                alt=""
+                                aria-hidden
+                                className="absolute -left-10 -bottom-10 w-56 sm:w-72 opacity-30 rotate-[-14deg]"
+                            />
+                            <img
+                                src="assets/logo-padrinhos.png"
+                                alt=""
+                                aria-hidden
+                                className="absolute -right-12 top-6 w-32 opacity-20 rotate-[18deg]"
+                            />
+
+                            <div className="relative grid lg:grid-cols-12 gap-8 p-6 sm:p-10 lg:p-14 items-center">
+                                <div className="lg:col-span-7">
+                                    <span
+                                        className="chip"
+                                        style={{
+                                            background: "var(--brand-primary)",
+                                            color: "white",
+                                            borderColor: "transparent",
+                                        }}
+                                    >
+                                        <Icon
+                                            name="flame"
+                                            className="w-3.5 h-3.5"
+                                        />{" "}
+                                        Promo da semana
+                                    </span>
+                                    <h2
+                                        id="promo-title"
+                                        className="mt-4 font-display font-extrabold text-4xl sm:text-6xl leading-[0.95]"
+                                    >
+                                        Só nas terças:
+                                        <br />
+                                        <span
+                                            style={{
+                                                color: "var(--brand-primary)",
+                                            }}
+                                        >
+                                            Big Smequi.
+                                        </span>
+                                    </h2>
+                                    <p className="mt-5 text-white/80 max-w-xl text-pretty">
+                                        Nossa versão do hambúrguer mais famoso
+                                        do mundo, com aquele toque Padrinhos.
+                                        Smash duplo, cheddar derretido na chapa
+                                        e molho da casa.
+                                    </p>
+                                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                                        <a
+                                            href={ORDER_URL}
+                                            target="_blank"
+                                            rel="noopener"
+                                            className="btn-pop btn-pink"
+                                        >
+                                            <span className="lbl">
+                                                Pedir o Big Smequi
+                                            </span>{" "}
+                                            <Icon
+                                                name="arrow-up-right"
+                                                className="w-4 h-4 text-white"
+                                            />
+                                        </a>
+                                        <div className="text-sm text-white/70">
+                                            Disponível toda terça, das 18h às
+                                            22h30.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="lg:col-span-5">
+                                    <div className="relative max-w-md mx-auto">
+                                        <div
+                                            className="absolute -inset-6 rounded-full"
+                                            style={{
+                                                background:
+                                                    "radial-gradient(closest-side, var(--brand-primary) 0%, transparent 70%)",
+                                                opacity: 0.7,
+                                                filter: "blur(2px)",
+                                            }}
+                                            aria-hidden
+                                        />
+                                        <div className="relative aspect-square rounded-[36px] overflow-hidden border-2 border-white/15">
+                                            <img
+                                                src="assets/big-smequi.png"
+                                                alt="Big Smequi — smash duplo com cheddar derretido"
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
+                                        <div className="absolute -bottom-4 -right-4 bg-white text-brand-black rounded-2xl border-2 border-brand-black px-4 py-3 font-display font-extrabold shadow-card rotate-[6deg]">
+                                            <div className="text-[10px] uppercase tracking-widest text-brand-muted font-semibold">
+                                                terça-feira
+                                            </div>
+                                            <div className="text-xl leading-tight">
+                                                R$ 39,00
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+
+            // ============================================================
+            // SaucesSection.tsx
+            // ============================================================
+            const SaucesSection = ({ items }) => (
+                <section
+                    id="molhos"
+                    className="relative py-16 sm:py-24 scroll-mt-20 bg-brand-soft"
+                    aria-labelledby="molhos-title"
+                >
+                    <span
+                        aria-hidden
+                        className="absolute inset-0 bg-halftone opacity-70 pointer-events-none"
+                    />
+                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <SectionHeader
+                            eyebrow="Molhos e acompanhamentos"
+                            title={
+                                <span id="molhos-title">
+                                    Da casa,{" "}
+                                    <span className="text-brand-primary-strong">
+                                        na medida.
+                                    </span>
+                                </span>
+                            }
+                            lead="Molhos preparados por aqui, do jeito que combina com nossos smashes e batatas."
+                        />
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                            {items.map((p, i) => (
+                                <Reveal key={p.id} delay={i * 60}>
+                                    <ProductCard p={p} />
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+
+            // ============================================================
+            // DrinksSection.tsx
+            // ============================================================
+            const DrinksSection = ({ items }) => (
+                <section
+                    id="bebidas"
+                    className="relative py-16 sm:py-24 scroll-mt-20"
+                    aria-labelledby="bebidas-title"
+                >
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <SectionHeader
+                            eyebrow="Bebidas"
+                            title={
+                                <span id="bebidas-title">
+                                    Pra acompanhar{" "}
+                                    <span className="text-brand-primary-strong">
+                                        geladinha.
+                                    </span>
+                                </span>
+                            }
+                            lead="Refrigerantes selecionados — escolha sua versão preferida pra fechar o combo."
+                        />
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                            {items.map((p, i) => (
+                                <Reveal key={p.id} delay={i * 60}>
+                                    <ProductCard p={p} objectContain />
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+
+            // ============================================================
+            // FinalCTA.tsx
+            // ============================================================
+            const FinalCTA = () => (
+                <section
+                    aria-labelledby="cta-title"
+                    className="relative py-20 sm:py-28"
+                >
+                    <span
+                        aria-hidden
+                        className="blob absolute top-10 left-10 w-80 h-80 rounded-full"
+                        style={{ background: "var(--brand-pink-soft)" }}
+                    />
+                    <span
+                        aria-hidden
+                        className="blob absolute bottom-0 right-0 w-96 h-96 rounded-full"
+                        style={{ background: "var(--brand-primary)" }}
+                    />
+                    <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                        <img
+                            src="assets/logo-padrinhos.png"
+                            alt=""
+                            aria-hidden
+                            className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full ring-2 ring-brand-black"
+                        />
+                        <h2
+                            id="cta-title"
+                            className="mt-6 font-display font-extrabold text-5xl sm:text-7xl leading-[0.92]"
+                        >
+                            Bateu a{" "}
+                            <span className="squiggle text-brand-primary-strong">
+                                fome?
+                            </span>
+                        </h2>
+                        <p className="mt-5 text-base sm:text-lg text-brand-black/75 max-w-2xl mx-auto text-pretty">
+                            Escolha seu smash, monte seu combo e peça agora pelo
+                            cardápio online.
+                        </p>
+                        <div className="mt-8 flex flex-wrap justify-center gap-3">
+                            <a
+                                href={ORDER_URL}
+                                target="_blank"
+                                rel="noopener"
+                                className="btn-pop btn-pink text-base"
+                            >
+                                <span className="lbl">Pedir no Anota.ai</span>{" "}
+                                <Icon
+                                    name="arrow-up-right"
+                                    className="w-5 h-5 text-white"
+                                />
+                            </a>
+                            <a
+                                href="#mais-pedidos"
+                                className="btn-pop btn-dark text-base"
+                            >
+                                Ver cardápio{" "}
+                                <Icon name="arrow-right" className="w-5 h-5" />
+                            </a>
+                        </div>
+                        <div className="mt-6 text-sm text-brand-muted">
+                            Atendimento até 22h30 · Sem pedido mínimo
+                        </div>
+                    </div>
+                </section>
+            );
+
+            // ============================================================
+            // Footer.tsx
+            // ============================================================
+            const Footer = () => (
+                <footer
+                    className="relative bg-brand-black text-white"
+                    role="contentinfo"
+                >
+                    <span
+                        aria-hidden
+                        className="absolute inset-0 bg-halftone-dark opacity-70 pointer-events-none"
+                    />
+                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                        <div className="grid md:grid-cols-12 gap-10">
+                            <div className="md:col-span-5">
+                                <div className="flex items-center gap-3">
+                                    <img
+                                        src="assets/logo-padrinhos.png"
+                                        alt=""
+                                        className="w-12 h-12 rounded-full ring-2 ring-white"
+                                    />
+                                    <div className="font-display font-extrabold text-xl leading-tight">
+                                        Padrinhos
+                                        <br />
+                                        <span className="text-brand-primary text-sm tracking-widest">
+                                            SMASH ORIGINAL
+                                        </span>
+                                    </div>
+                                </div>
+                                <p className="mt-5 text-white/70 max-w-md text-pretty">
+                                    Smash burgers prensados na chapa, molhos da
+                                    casa, papas crocantes e combos completos.
+                                    Pedido fácil pelo Anota.ai.
+                                </p>
+                                <a
+                                    href={ORDER_URL}
+                                    target="_blank"
+                                    rel="noopener"
+                                    className="btn-pop btn-pink mt-6 text-sm"
+                                >
+                                    <span className="lbl">
+                                        Pedir no Anota.ai
+                                    </span>{" "}
+                                    <Icon
+                                        name="arrow-up-right"
+                                        className="w-4 h-4 text-white"
+                                    />
+                                </a>
+                            </div>
+
+                            <nav aria-label="Rodapé" className="md:col-span-3">
+                                <h3 className="font-display font-bold text-sm uppercase tracking-widest text-white/60">
+                                    Navegar
+                                </h3>
+                                <ul className="mt-4 space-y-2.5 text-white/90">
+                                    {NAV_LINKS.map((l) => (
+                                        <li key={l.href}>
+                                            <a
+                                                href={l.href}
+                                                className="hover:text-brand-primary transition"
+                                            >
+                                                {l.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+
+                            <div className="md:col-span-4">
+                                <h3 className="font-display font-bold text-sm uppercase tracking-widest text-white/60">
+                                    Funcionamento
+                                </h3>
+                                <ul className="mt-4 space-y-2.5 text-white/90">
+                                    <li className="flex items-start gap-2">
+                                        <Icon
+                                            name="clock"
+                                            className="w-4 h-4 mt-0.5 text-brand-primary"
+                                        />{" "}
+                                        Ter a Dom · 18h às 22h30
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <Icon
+                                            name="map"
+                                            className="w-4 h-4 mt-0.5 text-brand-primary"
+                                        />{" "}
+                                        Atendimento por delivery e retirada
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <Icon
+                                            name="check"
+                                            className="w-4 h-4 mt-0.5 text-brand-primary"
+                                        />{" "}
+                                        Sem pedido mínimo
+                                    </li>
+                                </ul>
+                                <div className="mt-5 flex items-center gap-2">
+                                    <a
+                                        href="#"
+                                        aria-label="Instagram"
+                                        className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/25 hover:bg-brand-primary hover:border-brand-primary transition"
+                                    >
+                                        <Icon name="instagram" />
+                                    </a>
+                                    <a
+                                        href="#"
+                                        aria-label="WhatsApp"
+                                        className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/25 hover:bg-brand-primary hover:border-brand-primary transition"
+                                    >
+                                        <Icon name="whatsapp" />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+                            <div>
+                                © {new Date().getFullYear()} Padrinhos Smash
+                                Original. Todos os direitos reservados.
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <a href="#" className="hover:text-white">
+                                    Política de privacidade
+                                </a>
+                                <span aria-hidden>·</span>
+                                <a href="#" className="hover:text-white">
+                                    Termos
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            );
+
+            // ============================================================
+            // App.tsx
+            // ============================================================
+            const App = () => {
+                const P = window.PRODUCTS;
+                return (
+                    <>
+                        <Header />
+                        <main id="conteudo">
+                            <Hero />
+                            <FeatureStrip />
+                            <ProductSection
+                                id="mais-pedidos"
+                                eyebrow="Os mais pedidos"
+                                title={
+                                    <>
+                                        Pedidos no{" "}
+                                        <span className="text-brand-primary-strong">
+                                            capricho.
+                                        </span>
+                                    </>
+                                }
+                                lead="Os clássicos que mais saem da chapa todo dia. Vai um?"
+                                items={P.maisPedidos}
+                                cols="lg:grid-cols-3"
+                            />
+                            <ProductSection
+                                id="combos"
+                                eyebrow="Combos Padrinhos"
+                                title={
+                                    <>
+                                        Combo completo,{" "}
+                                        <span className="text-brand-primary-strong">
+                                            fome resolvida.
+                                        </span>
+                                    </>
+                                }
+                                lead="Burger + Las Papas Fritas + bebida 310ml. Sem mistério, com sabor."
+                                items={P.combos}
+                                cols="lg:grid-cols-4"
+                            />
+                            <PromoSection />
+                            <SaucesSection items={P.molhos} />
+                            <DrinksSection items={P.bebidas} />
+                            <FinalCTA />
+                        </main>
+                        <Footer />
+                    </>
+                );
+            };
+
+            ReactDOM.createRoot(document.getElementById("root")).render(
+                <App />,
+            );
+        </script>
+    </body>
+</html>
